@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+
+class TsectionHeading extends StatelessWidget {
+  const TsectionHeading({
+    super.key,
+    this.textColor,
+    this.showActionButton = true,
+    required this.title,
+    this.buttonTitle = 'View all',
+    this.onPressed,
+  });
+
+  final Color? textColor;
+  final bool showActionButton;
+  final String title, buttonTitle;
+  final void Function()? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Text(
+          title,
+          style: Theme.of(context)
+              .textTheme
+              .bodyMedium!
+              .apply(color: textColor),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        if (showActionButton)
+          TextButton(
+            onPressed: onPressed, // 👈 yahi change
+            child: Text(buttonTitle),
+          ),
+      ],
+    );
+  }
+}
